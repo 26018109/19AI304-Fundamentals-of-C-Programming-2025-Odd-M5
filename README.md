@@ -39,7 +39,47 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Call by value: swaps local copies only (caller's variables remain unchanged)
+void swapByValue(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+// Call by reference (simulated in C with pointers): swaps values in caller's memory
+void swapByReference(int *a, int *b) {
+    if (a == NULL || b == NULL) {
+        return;
+    }
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x, y;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &x, &y) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\nInitial values: x = %d, y = %d\n", x, y);
+
+    swapByValue(x, y);
+    printf("After swapByValue(x, y):     x = %d, y = %d\n", x, y);
+
+    swapByReference(&x, &y);
+    printf("After swapByReference(&x, &y): x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+<img width="588" height="174" alt="Screenshot 2026-12-20 142426" src="https://github.com/user-attachments/assets/0d6aeead-ba89-435f-961b-4b2356c7f4fc" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +117,39 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+// Recursive function returning the k-th Fibonacci term (0-indexed: 0, 1, 1, 2, 3, ...)
+unsigned long long fibonacci(int k) {
+    if (k <= 0) {
+        return 0ULL;
+    }
+    if (k == 1) {
+        return 1ULL;
+    }
+    return fibonacci(k - 1) + fibonacci(k - 2);
+}
+
+int main(void) {
+    int n;
+
+    printf("Enter the number of terms (n): ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input. Please enter a positive integer.\n");
+        return 1;
+    }
+
+    printf("Fibonacci series (%d terms): ", n);
+    for (int i = 0; i < n; i++) {
+        printf("%llu%s", fibonacci(i), (i + 1 < n) ? ", " : "");
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="400" height="70" alt="Screenshot 2026-12-20 142617" src="https://github.com/user-attachments/assets/cd6eac52-69d0-4e15-a243-cb500fa77ba3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +191,58 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+// Recursively prints even or odd numbers from current up to upper, stepping by 2
+void printParityRange(int current, int upper, int parity) {
+    if (current > upper) {
+        return;
+    }
+
+    if ((current % 2) == parity) {
+        printf("%d ", current);
+        printParityRange(current + 2, upper, parity);
+    } else {
+        // Align to the first matching parity inside [current, upper]
+        printParityRange(current + 1, upper, parity);
+    }
+}
+
+int main(void) {
+    int lower, upper, choice;
+
+    printf("Enter lower and upper limits: ");
+    if (scanf("%d %d", &lower, &upper) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("1. Even numbers\n");
+    printf("2. Odd numbers\n");
+    printf("Choose (1 or 2): ");
+    if (scanf("%d", &choice) != 1 || (choice != 1 && choice != 2)) {
+        printf("Invalid choice.\n");
+        return 1;
+    }
+
+    int parity = (choice == 1) ? 0 : 1;
+
+    if (lower > upper) {
+        printf("Lower limit must not exceed upper limit.\n");
+        return 1;
+    }
+
+    printf("%s numbers in [%d, %d]: ",
+           (parity == 0) ? "Even" : "Odd", lower, upper);
+    printParityRange(lower, upper, parity);
+    printf("\n");
+
+    return 0;
+}
 # Output:
+<img width="383" height="151" alt="Screenshot 2026-12-20 142806" src="https://github.com/user-attachments/assets/4d4254e8-55ce-4f27-a1fd-acff5266c5a7" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +284,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+// Computes the sum of n elements in arr
+long long computeSum(const int *arr, size_t n) {
+    long long sum = 0;
+    for (size_t i = 0; i < n; i++) {
+        sum += arr[i];
+    }
+    return sum;
+}
+
+int main(void) {
+    int n;
+
+    printf("Enter number of elements: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input. Please enter a positive integer.\n");
+        return 1;
+    }
+
+    size_t count = (size_t)n;
+    int *arr = (int *)calloc(count, sizeof(*arr));
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (size_t i = 0; i < count; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid input at element %zu.\n", i + 1);
+            free(arr);
+            return 1;
+        }
+    }
+
+    long long total = computeSum(arr, count);
+    printf("Sum: %lld\n", total);
+
+    free(arr);
+    arr = NULL;
+
+    return 0;
+}
 # Output:
+<img width="298" height="93" alt="Screenshot 2026-12-20 143011" src="https://github.com/user-attachments/assets/d312b813-7988-4668-905a-e94d4e0316b8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +367,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+// User-defined function to display array elements
+void displayArray(const int arr[], size_t n) {
+    printf("Array elements: ");
+    for (size_t i = 0; i < n; i++) {
+        printf("%d%s", arr[i], (i + 1 < n) ? " " : "");
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int n;
+    int arr[MAX_SIZE];
+
+    printf("Enter number of elements (1 to %d): ", MAX_SIZE);
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX_SIZE) {
+        printf("Invalid array size.\n");
+        return 1;
+    }
+
+    size_t count = (size_t)n;
+    printf("Enter %zu integers:\n", count);
+    for (size_t i = 0; i < count; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid input at element %zu.\n", i + 1);
+            return 1;
+        }
+    }
+
+    displayArray(arr, count);
+
+    return 0;
+}
 # Output:
+<img width="454" height="134" alt="Screenshot 2026-12-20 143304" src="https://github.com/user-attachments/assets/8301df0a-3a6b-49e3-90ae-204979445c49" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
